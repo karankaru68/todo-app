@@ -1,0 +1,57 @@
+How to clone a repo:
+
+1. You should be going to any of the repo you want and click on 'Code' -> 'Download Zip' or copy the "HTTPS" URL.
+2. Now you have the repo address, Go to PyCharm and click on 'Git' from the top menu. Click on 'Clone' and paste the URL there. ALso, you have to select the Directory.
+3. Now, as soon as you clone it, you will find that repo (project-code) has a file called 'requirements.txt'. This file explain what are the requirements of this project as this is not a normal application but a real web app.
+
+4. This will then ask if you want to have an environment for this project. Click 'ok' to establish that environment.
+
+5. This will open the terminal in that environment.
+
+How to run old code:
+
+1. Well, the code provided is very old and so, we need to follow few steps:
+2. Go to this 'requirement.txt' file:
+
+        a. There you see 'cggi==1.15.0' which restricts these packages to get updated.
+        b. We need to remove '==xx.xx.xx' from every package and so, just take the help of the below code and then remove it.
+
+            with open('requirements.txt', 'r') as file:
+                requirements = file.readlines()
+                for requirement in requirements:
+                    requirement = requirement.strip()
+                    requirement = requirement.split("==")
+                    requirement = requirement[0]
+                    print(requirement)
+
+        c. This again needs a command to run to powershell with administrator access.
+
+            Command: New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" `
+-Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+
+            Purpose:
+
+            This command removes the 260-character limit for file paths in Windows, allowing you to use much longer folder and file names.
+
+            Important Details
+                a. The Problem: By default, Windows "chokes" if a file path (e.g., C:\Folder\Subfolder\...) gets too long.
+
+                b. The Fix: This command edits the Windows Registry to enable "Long Paths" system-wide.
+
+                c. Why for Python: This is often needed because deep virtual environment folders or complex library structures can easily exceed the old limit.
+
+       d. Now the Code. So, open 'web.py' and replace line 'st.experimental_rerun()' with 'st.rerun()' as this is the function updates.
+
+       c. Now, install all the packages using 'pip install -r requirements.txt' where '-r' maps to read access.
+
+       e. Finally, run the code using 'streamlit run web.py'
+
+       f. This will open the web application.
+
+Let's push this code to our Repo:
+
+1. Go to repository and create a new one 'todo-app' public repo. Now, copy the URL.
+2. Now, Open the 'Git' in PyCharm and click on 'Manage Remotes...'.
+3. Here, 'origin' (the original) is already defined and so, just add a new address (the URL you just copied) with a specific name.
+4. Now, click on 'Outward-Arrow' to make a push. Before you click on 'Push', change the original repo 'origin' (which is the author's repo and you cannot push to it) to 'Karan' (as you just created with name = 'Karan').
+5. Now, push your changes. Well, as soon as you push these changes, you will see in your GitHub that the original commits were done long back from the original author.
